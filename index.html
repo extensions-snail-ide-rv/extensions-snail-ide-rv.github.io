@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snail IDE Revisited Extension Gallery</title>
+    <meta name="theme-color" content="#ff4c4c">
+    <meta name="description" content="The official place to find powerful unsandboxed extensions for Snail IDE Revisted.">
+    <style>
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color: #eee;
+          background: #111;
+        }
+        a {
+          color: #56b2ff;
+        }
+        a:visited {
+          color: #f192ff;
+        }
+        a:active {
+          color: #d414ff;
+        }
+        .invert-dark {
+          filter: invert(100%);
+        }
+      }
+
+      h1 {
+        margin: 16px 0;
+      }
+      h2, h3, p {
+        margin: 8px 0;
+      }
+
+      .section {
+        max-width: 928px;
+        margin: 24px auto;
+      }
+
+      .header h1 {
+        font-size: 2.5em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: normal;
+        text-align: center;
+      }
+      .header .header-icon {
+        width: 56px;
+        height: 56px;
+        flex-shrink: 0;
+        margin: 0 8px 0 0;
+        object-fit: contain;
+      }
+      @media (max-width: 750px) {
+        .header h1 {
+          flex-direction: column;
+        }
+        .header .header-icon {
+          margin: 0 0 8px 0;
+        }
+      }
+
+      .infobox, .development-tools {
+        padding: 8px;
+        margin: 8px 0;
+        border-radius: 8px;
+        background: rgba(0, 195, 255, 0.245);
+        border: 1px solid rgba(0, 187, 255, 0.604);
+      }
+      .infobox-warning {
+        background-color: rgba(212, 20, 255, 0.245);
+        border-color: rgba(212, 20, 255, 0.446);
+      }
+      .infobox-title {
+        font-weight: bold;
+        margin-bottom: 4px;
+      }
+
+      .development-tools {
+        background-color: rgba(200, 0, 255, 0.245);
+        border-color: rgba(234, 0, 255, 0.604);
+      }
+      .development-tools h2 {
+        font-size: 1em;
+      }
+
+      .extensions {
+        display: -ms-grid;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        margin: 16px -4px;
+      }
+      @media (max-width: 944px) {
+        .extensions {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 650px) {
+        .extensions {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .extension {
+        position: relative;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        margin: 4px;
+        overflow: hidden;
+        padding: 8px;
+      }
+      @media (prefers-color-scheme: dark) {
+        .extension {
+          border-color: #333;
+        }
+      }
+      .extension h2 {
+        font-size: 1.5em;
+        margin: 8px 0 4px 0;
+      }
+      .extension > :last-child {
+        margin-bottom: 0;
+      }
+      .extension-banner {
+        position: relative;
+        margin: -8px -8px 0 -8px;
+      }
+      .extension-image {
+        display: block;
+        width: 100%;
+        aspect-ratio: 2 / 1;
+        object-fit: cover;
+      }
+
+      .extension-buttons {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+        height: 100%;
+        align-items: center;
+        align-content: center;
+        justify-content: center;
+        gap: 0.5rem;
+        opacity: 0;
+        transition: opacity .15s;
+        background: rgba(0, 0, 0, 0.5);
+        pointer-events: none;
+      }
+      .extension:hover .extension-buttons, .extension:focus-within .extension-buttons {
+        opacity: 1;
+        backdrop-filter: blur(0.6px);
+      }
+      .extension-buttons > * {
+        background-color: #4c97ff;
+        padding: 0.5rem;
+        border-radius: 0.5rem;
+        border: none;
+        font: inherit;
+        cursor: pointer;
+        color: white;
+        text-decoration: none;
+        text-shadow: 0 0 4px #0003;
+        pointer-events: auto;
+        transition: filter 0.15s;
+        filter: drop-shadow(0px 1px 3px #00000075);
+      }
+      .extension-buttons > *:hover {
+        filter: drop-shadow(0px 1px 7px black);
+        z-index: 1;
+      }
+      .extension-buttons *:active {
+        filter: brightness(0.85) drop-shadow(0px 1px 2px #00000075);
+      }
+      .extension-buttons *:disabled {
+        opacity: 0.5;
+      }
+      .extension-buttons .open {
+        background-color: #d414ff;
+        color: white;
+      }
+
+      footer {
+        opacity: 0.8;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 16px;
+      }
+      footer p {
+        margin: 0 0 8px 0;
+      }
+
+      .search-container {
+        display: flex;
+        justify-content: space-evenly;
+      }
+      
+      .column {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .search-base {
+        display: flex;
+        padding: 8px;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.5;
+        background-color: transparent;
+        background-clip: padding-box;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        border-top: 2px solid #d414ff;
+        border-bottom: 2px solid #d414ff;
+        transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .search-base {
+          background-color: #111;
+        }
+      }
+
+      .search-base:focus {
+        outline: none;
+        box-shadow: 0 0 0 .25rem rgba(212, 20, 255, .25);
+      }
+
+      .search-bar {
+        border-right: 1px solid #d414ff;
+        border-top-left-radius: 8px;
+        border-bottom-left-radius: 8px;
+        border-left: 2px solid #d414ff;
+        width: 75%;
+        max-width: 928px;
+      }
+
+      .search-sort {
+        border-left: 1px solid #d414ff;
+        border-radius: 0px;
+        border-top-right-radius: 8px;
+        border-bottom-right-radius: 8px;
+        border-right: 2px solid #d414ff;
+        width: 25%;
+        display: flex;
+      }
+
+      .author {
+        font-weight: bold;
+        color: #d414ff;
+      }
+    </style>
+  </head>
+
+  <body w-tid="17">
+    <div class="section header" w-tid="19">
+      <h1 w-tid="21">
+        <img class="header-icon" src="https://snail-ide-rv.github.io/apple_touch_icon.png" alt="Snail IDE icon" w-tid="23"/>
+        <div w-tid="25">Snail IDE Revisited Extension Gallery</div>
+      </h1>
+
+      <p w-tid="27">The official place to find powerful unsandboxed extensions for Snail IDE Re</p>
+
+      <div class="infobox infobox-warning" w-tid="35">
+        <div class="infobox-title" w-tid="37">These extensions are designed for Snail IDE Revisited.</div>
+        Projects that use custom extensions may not be compatible with standard Scratch.
+      </div>
+    </div>
+
+    <script w-tid="39">
+      document.addEventListener('click', function (e) {
+        var rawPath = e.target.getAttribute('data-copy');
+        if (rawPath) {
+          var fullUrl = new URL(rawPath, window.location.href).href;
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(fullUrl);
+          } else {
+            var input = document.createElement('input');
+            input.value = fullUrl;
+            input.style.top = '0';
+            input.style.left = '0';
+            input.style.position = 'fixed';
+            document.body.appendChild(input);
+            input.focus();
+            input.select();
+            try {
+              document.execCommand('copy');
+            } catch (err) {
+              console.error(err);
+            }
+            document.body.removeChild(input);
+            e.target.focus();
+          }
+
+          var originalText = e.target.textContent;
+          e.target.textContent = 'Copied!';
+          setTimeout(function () {
+            e.target.textContent = originalText;
+          }, 1500);
+        }
+      });
+
+      window.addEventListener("load", () => {
+        const extensionElements = document.querySelectorAll(".extension");
+        const container = document.querySelector(".extensions");
+        const sort = document.getElementById("search-sort");
+
+        document.getElementById("search-bar").addEventListener("input", function (evt) {
+          const searchQuery = evt.srcElement.value.toLowerCase();
+
+          extensionElements.forEach(extension => {
+            const h2 = extension.querySelector("h2").textContent.toLowerCase();
+            const p = extension.querySelector("p").textContent.toLowerCase();
+            if (h2.includes(searchQuery) || p.includes(searchQuery)) {
+              extension.style.removeProperty("display");
+            } else {
+              extension.style.display = "none";
+            }
+          });
+        });
+
+        const divs = Array.from(extensionElements);
+        const originalOrder = [...divs];
+
+        sort.addEventListener("change", function (evt) {
+          switch (evt.srcElement.value) {
+            case "original":
+              originalOrder.forEach(div => container.appendChild(div));
+              break;
+            case "abc":
+              divs.sort((a, b) => a.innerText.localeCompare(b.innerText));
+              divs.forEach(div => container.appendChild(div));
+              break;
+            case "zxy":
+              divs.sort((a, b) => b.innerText.localeCompare(a.innerText));
+              divs.forEach(div => container.appendChild(div));
+              break;
+          }
+        });
+      });
+    </script>
+
+    <div class="section extensions-outer" w-tid="41">
+      <div class="search-container" w-tid="43">
+        <input type="text" id="search-bar" class="search-base search-bar" placeholder="Search for extensions..." w-tid="45"/>
+        <select class="search-base search-sort" id="search-sort" w-tid="47">
+          <option value="original" w-tid="49">Sort: Default</option>
+          <option value="abc" w-tid="51">Sort: ABC</option>
+          <option value="zxy" w-tid="53">Sort: ZXY</option>
+        </select>
+      </div>
+      <div class="extensions" w-tid="55">
+        <div class="extension" w-tid="57">
+          <div class="extension-banner" w-tid="59">
+            <img class="extension-image" src="/extensions/snailgpt.svg" alt="SnailGPT" w-tid="61"/>
+            <div class="extension-buttons" w-tid="63">
+              <button class="open" w-tid="65">Copy URL</button>
+<!-- HTML Button -->
+<button class="open" id="extensionBtn" data-file="snailgpt.js" w-tid="67">Open Extension</button>
+
+<script w-tid="69">
+  document.getElementById('extensionBtn').addEventListener('click', function() {
+    // 1. Constructs absolute URL to the hosted file using URL API
+    const relativeFilePath = this.getAttribute('data-file');
+    const fullFileUrl = new URL(relativeFilePath, window.location.href).href;
+    
+    // 2. Encodes the target URL to handle special characters properly
+const snailUrl = 'https://snail-ide-rv.github.io/editor?extension=' + encodeURIComponent('https://extensions-snail-ide-rv.github.io/snailgpt.js');
+    
+    // 3. Opens in a new tab/window outside the current environment
+    window.open(snailUrl, '_blank', 'noopener,noreferrer');
+  });
+</script>
+            </div>
+          </div>
+          <h2 w-tid="71">SnailGPT</h2>
+          <p class="author" w-tid="73">By E2L (Eme 2 Legendary)</p>
+          <p w-tid="75">Chat with AI in projects.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer w-tid="77">
+      <p w-tid="79">Snail IDE Revisited is not afiliated with Scratch Team, or Scratch Foundation and PenguinMod. Snail IDE Revisited is a revival and Mod of Snail IDE made to add new stuffs and more.<a href="https://snail-ide-rv.github.io/editor" target="_blank" rel="noopener" w-tid="81">YouTube: @Eme2Default</a></p>
+    </footer>
+  </body>
+</html>
